@@ -1,0 +1,42 @@
+[
+ {
+  "slot": 205459209,
+  "block": 14316690,
+  "era": "Conway",
+  "pool": "pool1gaztx97t53k47fr7282d70tje8323vvzx8pshgts30t9krw62tm",
+  "version": [
+   11,
+   2
+  ]
+ },
+ {
+  "slot": 205459228,
+  "block": 14316691,
+  "era": "Conway",
+  "pool": "pool1edqwpnln3zr9gj9sfsmyl72pen6hdwev07xgqj7uz5mkjrgfj6h",
+  "version": [
+   11,
+   2
+  ]
+ },
+ {
+  "slot": 205459290,
+  "block": 14316692,
+  "era": "Conway",
+  "pool": "pool1qvudfuw9ar47up5fugs53s2g84q3c4v86z4es6uwsfzzs89rwha",
+  "version": [
+   11,
+   2
+  ]
+ },
+ {
+  "slot": 205459298,
+  "block": 14316693,
+  "era": "Conway",
+  "pool": "pool1tdsrw0n33gmy0mzh7cgtn9p0jy5xwjxaa2s26gn2ewf8kg4nrzx",
+  "version": [
+   11,
+   0
+  ]
+ }
+]
