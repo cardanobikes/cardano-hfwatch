@@ -247,7 +247,7 @@ def render_html(r, meta):
                f'<p class=legend><span class="sw ready"></span>major ≥ {r["target_major"]} '
                f'<span class="sw old"></span>older <span class="sw unseen"></span>no block in window</p>')
     return f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>{e(meta['network'])} hard-fork readiness · hfwatch</title>
+<title>{e(meta['network'])} hard-fork readiness · hfwatch</title>{('<link rel=canonical href="' + e(meta['canonical']) + '">') if meta.get('canonical') else ''}
 <style>
 :root{{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e3e1db;--ready:#1f7a5c;--old:#c9a227;--unseen:#b9b6ad}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#16171a;--fg:#ecebe6;--mut:#a3a19b;--line:#2c2d31;--ready:#3fb38b;--old:#d9b443;--unseen:#55565c}}}}
@@ -259,8 +259,9 @@ h1{{font-size:22px;margin:0 0 4px}} .sub{{color:var(--mut);margin:0 0 28px}}
 .bar span.gap{{width:2px;background:var(--bg)}} .ready{{background:var(--ready)}} .old{{background:var(--old)}} .unseen{{background:var(--unseen)}}
 .legend{{color:var(--mut);font-size:14px;margin:0 0 28px}} .sw{{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px}} .legend .sw:first-child{{margin-left:0}}
 table{{border-collapse:collapse;width:100%;margin:8px 0 28px;font-size:15px}} th,td{{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}} th{{color:var(--mut);font-weight:500}} td.n{{text-align:right;font-variant-numeric:tabular-nums}}
-h2{{font-size:16px;margin:28px 0 4px}} p.note{{color:var(--mut);font-size:14px}} code{{font-size:13px}}
+h2{{font-size:16px;margin:28px 0 4px}} .back{{margin:0 0 18px;font-size:14px}} a{{color:inherit}} p.note{{color:var(--mut);font-size:14px}} code{{font-size:13px}}
 </style></head><body><main>
+{('<p class=back><a href="' + e(meta['back_href']) + '">← ' + e(meta['back_text']) + '</a></p>') if meta.get('back_href') else ''}
 <h1>{e(meta['network'])}: ready for protocol version {r['target_major']}?</h1>
 <p class=sub>Read from the immutable database of a {e(meta['node'])} node · generated {e(meta['generated'])}</p>
 <div class=big>{pct(headline)}<small>{head_label} major version {r['target_major']} or higher</small></div>
@@ -282,6 +283,8 @@ def main():
     ap.add_argument("--stake"); ap.add_argument("--epoch-length", type=int, default=432000)
     ap.add_argument("--network", default="mainnet"); ap.add_argument("--node", default="cardano-node")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--back-link", help="TEXT=URL: a link back to your site above the title")
+    ap.add_argument("--canonical", help="the page's public URL")
     a = ap.parse_args()
     tip = json.load(open(a.tip))
     epoch_start = tip["slot"] - tip["slotInEpoch"]
@@ -293,6 +296,9 @@ def main():
     r = summarize(blocks, a.target, load_stake(a.stake), epoch_of)
     meta = dict(network=a.network, node=a.node, generated=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
                 tip=dict(epoch=tip["epoch"], slot=tip["slot"]), seconds=round(time.time() - t0, 1))
+    if a.back_link and "=" in a.back_link:
+        meta["back_text"], meta["back_href"] = a.back_link.split("=", 1)
+    if a.canonical: meta["canonical"] = a.canonical
     r["meta"] = meta
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(r, open(a.out + ".json", "w"), indent=1)

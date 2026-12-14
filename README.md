@@ -42,9 +42,9 @@ cardano-cli conway query stake-distribution --mainnet --output-json > stake.json
 python3 hfwatch.py --db ~/cardano-my-node/db --target 12 --epochs 2 --tip tip.json --stake stake.json --out site/index
 ```
 
-`run.sh OUTDIR [TARGET]` does all three for a mainnet node (`HFWATCH_DB` and `CARDANO_NODE_SOCKET_PATH` override the defaults). Run it from cron to keep a page current; hfwatch itself sets nothing up.
+`run.sh OUTDIR [TARGET]` does all three for a mainnet node (`HFWATCH_DB` and `CARDANO_NODE_SOCKET_PATH` override the defaults; `HFWATCH_BACK_LINK` and `HFWATCH_CANONICAL` pass the two page options). Live example: [cardanobikes.com/hardfork.html](https://www.cardanobikes.com/hardfork.html), refreshed every 30 minutes. Run it from cron to keep a page current; hfwatch itself sets nothing up.
 
-Options: `--epochs N` (window), `--epoch-length` (default 432,000 slots: mainnet and preprod; preview and other testnets differ), `--network` and `--node` (labels on the page). `--stake` is optional; without it the report counts blocks and pools only.
+Options: `--back-link "TEXT=URL"` (a link back to your site above the title), `--canonical URL`, `--epochs N` (window), `--epoch-length` (default 432,000 slots: mainnet and preprod; preview and other testnets differ), `--network` and `--node` (labels on the page). `--stake` is optional; without it the report counts blocks and pools only.
 
 Works for any network whose node you run: mainnet, preprod, preview, or a test network such as DijkstraNet (pass that network's magic to `cardano-cli` and its epoch length to hfwatch).
 
